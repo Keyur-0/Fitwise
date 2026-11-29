@@ -484,7 +484,12 @@ app.post('/api/generate-workout', workoutGenerationLimiter, async (req, res) => 
   }
 });
 
-// Start Express Server
-app.listen(PORT, () => {
-  console.log(`🚀 Fitwise AI Stateless Backend running on http://localhost:${PORT}`);
-});
+// Export the app for Vercel's Express runtime. Keep the local listener for
+// development and scripts that start this file directly.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Fitwise AI Stateless Backend running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
